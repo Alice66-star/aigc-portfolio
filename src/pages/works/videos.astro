@@ -1,0 +1,1362 @@
+---
+const videoWorks = [
+  {
+    slug: "pianzhidalao-video-01",
+    title: "偏执大佬｜现代女频作品",
+    project: "偏执大佬",
+    type: "竖屏作品 / 现代女频 / 9:16",
+    orientation: "vertical",
+    category: "modernFemale pianzhidalao",
+    cover: "/images/videos/pianzhidalao-video-01.jpg",
+    video: "/videos/pianzhidalao-video-01.mp4",
+    desc: "现代女频题材竖屏视频作品，适合展示都市情感、豪门关系、强戏剧冲突与短剧商业化方向。",
+  },
+  {
+    slug: "shengji-video-01",
+    title: "升级题材｜古风玄幻作品",
+    project: "升级题材",
+    type: "横屏作品 / 古风玄幻 / 16:9",
+    orientation: "horizontal",
+    category: "fantasy shengji",
+    cover: "/images/videos/shengji-video-01.jpg",
+    video: "/videos/shengji-video-01.mp4",
+    desc: "古风玄幻题材横屏视频作品，适合展示东方幻想、升级成长、战斗氛围与奇幻视觉资产开发能力。",
+  },
+  {
+    slug: "tuhun-video-01",
+    title: "退婚题材｜现代女频作品",
+    project: "退婚题材",
+    type: "横屏作品 / 现代女频 / 16:9",
+    orientation: "horizontal",
+    category: "modernFemale tuhun",
+    cover: "/images/videos/tuhun-video-01.jpg",
+    video: "/videos/tuhun-video-01.mp4",
+    desc: "现代女频退婚题材横屏视频作品，突出人物关系、情绪反转、身份冲突与短剧叙事钩子。",
+  },
+  {
+    slug: "langrengxiaogou-video-01",
+    title: "狼人小狗｜海外现代女频作品",
+    project: "狼人小狗",
+    type: "竖屏作品 / 海外现代女频 / 9:16",
+    orientation: "vertical",
+    category: "overseasFemale langrengxiaogou",
+    cover: "/images/videos/langrengxiaogou-video-01.jpg",
+    video: "/videos/langrengxiaogou-video-01.mp4",
+    desc: "海外现代女频题材竖屏视频作品，适合展示狼人爱情、现代奇幻、情绪氛围与海外短剧视觉方向。",
+  },
+];
+
+const horizontalVideos = videoWorks.filter((work) => work.orientation === "horizontal");
+const verticalVideos = videoWorks.filter((work) => work.orientation === "vertical");
+const featuredVideos = videoWorks;
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>视频展示 - Alice AIGC</title>
+  </head>
+
+  <body>
+    <main class="video-page">
+      <div class="site-bg" aria-hidden="true"></div>
+
+      <header class="top-bar">
+        <a href="/#works" class="back-link">← 返回作品入口</a>
+
+        <nav class="page-links" aria-label="作品页面导航">
+          <a href="/works/characters/">角色设计</a>
+          <a href="/works/scenes/">场景设计</a>
+          <a href="/works/videos/" class="active">视频展示</a>
+
+          <div class="nav-category-dropdown">
+            <button
+              class="nav-category-toggle"
+              type="button"
+              data-category-toggle
+              aria-expanded="false"
+            >
+              <span>分类选择</span>
+              <em>⌄</em>
+            </button>
+
+            <div class="nav-category-menu" data-category-menu>
+              <button class="category-option active" type="button" data-filter="all">
+                全部作品
+              </button>
+              <button class="category-option" type="button" data-filter="modernFemale">
+                现代女频
+              </button>
+              <button class="category-option" type="button" data-filter="fantasy">
+                古风玄幻
+              </button>
+              <button class="category-option" type="button" data-filter="overseasFemale">
+                海外现代女频
+              </button>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <section class="featured-section" aria-label="精选视频轮播">
+        <div class="cover-carousel" aria-label="视频封面轮播">
+          <button class="carousel-arrow left" type="button" data-prev aria-label="上一张">
+            <span>‹</span>
+          </button>
+
+          <div class="carousel-stage">
+            {
+              featuredVideos.map((work, index) => (
+                <article
+                  class="carousel-slide"
+                  data-slide={index}
+                  data-target={`video-${work.slug}`}
+                >
+                  <button
+                    class="carousel-card"
+                    type="button"
+                    aria-label={`切换或定位到：${work.title}`}
+                  >
+                    <img src={work.cover} alt={work.title} />
+                    <span class="carousel-shade"></span>
+
+                    <span class="carousel-info">
+                      <span>{work.project}</span>
+                      <strong>{work.title}</strong>
+                      <em>{work.type}</em>
+                    </span>
+                  </button>
+                </article>
+              ))
+            }
+          </div>
+
+          <button class="carousel-arrow right" type="button" data-next aria-label="下一张">
+            <span>›</span>
+          </button>
+
+          <div class="carousel-dots" aria-label="轮播分页">
+            {
+              featuredVideos.map((_, index) => (
+                <button
+                  class={`dot ${index === 0 ? "active" : ""}`}
+                  type="button"
+                  data-dot={index}
+                  aria-label={`切换到第 ${index + 1} 个作品`}
+                ></button>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="video-section" data-video-section="horizontal" aria-label="横屏视频作品">
+        <div class="section-head">
+          <div>
+            <p class="tag">Horizontal Works</p>
+            <h2>横屏作品</h2>
+          </div>
+
+          <p class="section-desc">
+            16:9 横屏视频作品，适合概念预告、横版短剧、剧情片段与作品集展示。
+          </p>
+        </div>
+
+        <div class="video-grid" data-grid="horizontal">
+          {
+            horizontalVideos.map((work) => (
+              <article
+                class="video-card"
+                id={`video-${work.slug}`}
+                data-category={work.category}
+                data-orientation={work.orientation}
+              >
+                <button
+                  class="cover-button"
+                  type="button"
+                  data-video={work.video}
+                  data-poster={work.cover}
+                  data-title={work.title}
+                  data-desc={work.desc}
+                  data-orientation={work.orientation}
+                  aria-label={`播放视频：${work.title}`}
+                >
+                  <img src={work.cover} alt={work.title} loading="lazy" />
+                  <span class="play-mark">▶</span>
+                </button>
+
+                <div class="card-content">
+                  <div class="card-meta">
+                    <span>{work.project}</span>
+                    <span>{work.type}</span>
+                  </div>
+
+                  <h3>{work.title}</h3>
+                  <p>{work.desc}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="video-section" data-video-section="vertical" aria-label="竖屏视频作品">
+        <div class="section-head">
+          <div>
+            <p class="tag">Vertical Works</p>
+            <h2>竖屏作品</h2>
+          </div>
+
+          <p class="section-desc">
+            9:16 竖屏视频作品，适合短剧平台、信息流内容、海外短剧与移动端传播。
+          </p>
+        </div>
+
+        <div class="video-grid" data-grid="vertical">
+          {
+            verticalVideos.map((work) => (
+              <article
+                class="video-card"
+                id={`video-${work.slug}`}
+                data-category={work.category}
+                data-orientation={work.orientation}
+              >
+                <button
+                  class="cover-button"
+                  type="button"
+                  data-video={work.video}
+                  data-poster={work.cover}
+                  data-title={work.title}
+                  data-desc={work.desc}
+                  data-orientation={work.orientation}
+                  aria-label={`播放视频：${work.title}`}
+                >
+                  <img src={work.cover} alt={work.title} loading="lazy" />
+                  <span class="play-mark">▶</span>
+                </button>
+
+                <div class="card-content">
+                  <div class="card-meta">
+                    <span>{work.project}</span>
+                    <span>{work.type}</span>
+                  </div>
+
+                  <h3>{work.title}</h3>
+                  <p>{work.desc}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+
+    <div class="video-modal" aria-hidden="true">
+      <button class="modal-close" type="button" aria-label="关闭视频">×</button>
+
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-label="视频播放窗口">
+        <div class="player-wrap">
+          <video class="video-player" controls playsinline preload="metadata"></video>
+        </div>
+
+        <div class="modal-info">
+          <h2 class="modal-title"></h2>
+          <p class="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const carouselSlides = Array.from(document.querySelectorAll(".carousel-slide"));
+      const dots = Array.from(document.querySelectorAll(".dot"));
+      const prevButton = document.querySelector("[data-prev]");
+      const nextButton = document.querySelector("[data-next]");
+      let currentSlide = 0;
+      let carouselTimer;
+
+      function getLoopOffset(index, current, total) {
+        let offset = index - current;
+
+        if (offset > total / 2) {
+          offset -= total;
+        }
+
+        if (offset < -total / 2) {
+          offset += total;
+        }
+
+        return offset;
+      }
+
+      function renderCarousel() {
+        const total = carouselSlides.length;
+
+        carouselSlides.forEach((slide, index) => {
+          const offset = getLoopOffset(index, currentSlide, total);
+          const distance = Math.abs(offset);
+
+          const spread = Math.min(Math.max(window.innerWidth * 0.34, 430), 660);
+
+          const translate = offset * spread;
+          const scale = distance === 0 ? 1 : distance === 1 ? 0.68 : 0.46;
+          const opacity = distance === 0 ? 1 : distance === 1 ? 0.52 : 0.16;
+          const brightness = distance === 0 ? 1 : distance === 1 ? 0.46 : 0.24;
+          const zIndex = 20 - distance;
+
+          slide.style.transform = `translateX(calc(-50% + ${translate}px)) scale(${scale})`;
+          slide.style.opacity = String(opacity);
+          slide.style.filter = `brightness(${brightness}) saturate(${distance === 0 ? 1 : 0.8})`;
+          slide.style.zIndex = String(zIndex);
+          slide.dataset.state = distance === 0 ? "active" : distance === 1 ? "near" : "far";
+
+          slide.style.pointerEvents = distance > 2 ? "none" : "auto";
+        });
+
+        dots.forEach((dot, index) => {
+          dot.classList.toggle("active", index === currentSlide);
+        });
+      }
+
+      function showSlide(index) {
+        if (!carouselSlides.length) return;
+        currentSlide = (index + carouselSlides.length) % carouselSlides.length;
+        renderCarousel();
+      }
+
+      function startCarousel() {
+        stopCarousel();
+        carouselTimer = window.setInterval(() => {
+          showSlide(currentSlide + 1);
+        }, 3600);
+      }
+
+      function stopCarousel() {
+        if (carouselTimer) {
+          window.clearInterval(carouselTimer);
+        }
+      }
+
+      function updateSectionVisibility() {
+        const sections = document.querySelectorAll("[data-video-section]");
+
+        sections.forEach((section) => {
+          const cards = Array.from(section.querySelectorAll(".video-card"));
+          const hasVisibleCard = cards.some((card) => !card.classList.contains("hidden"));
+
+          section.classList.toggle("section-hidden", !hasVisibleCard);
+        });
+      }
+
+      function applyCategoryFilter(filter) {
+        const allCards = document.querySelectorAll(".video-card");
+        const categoryOptions = document.querySelectorAll(".category-option");
+
+        categoryOptions.forEach((option) => {
+          option.classList.toggle("active", option.dataset.filter === filter);
+        });
+
+        allCards.forEach((card) => {
+          const category = card.dataset.category || "";
+          const tags = category.split(" ");
+          const shouldShow = filter === "all" || tags.includes(filter);
+
+          card.classList.toggle("hidden", !shouldShow);
+        });
+
+        updateSectionVisibility();
+      }
+
+      function closeCategoryMenu() {
+        const categoryDropdown = document.querySelector(".nav-category-dropdown");
+        const categoryToggle = document.querySelector("[data-category-toggle]");
+
+        categoryDropdown?.classList.remove("open");
+        categoryToggle?.setAttribute("aria-expanded", "false");
+      }
+
+      carouselSlides.forEach((slide, index) => {
+        const button = slide.querySelector(".carousel-card");
+
+        button.addEventListener("click", () => {
+          if (index !== currentSlide) {
+            showSlide(index);
+            startCarousel();
+            return;
+          }
+
+          const targetId = slide.dataset.target;
+          const target = document.getElementById(targetId);
+
+          if (target) {
+            applyCategoryFilter("all");
+
+            window.setTimeout(() => {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
+
+              target.classList.add("focus-card");
+
+              window.setTimeout(() => {
+                target.classList.remove("focus-card");
+              }, 1200);
+            }, 60);
+          }
+        });
+      });
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          showSlide(Number(dot.dataset.dot));
+          startCarousel();
+        });
+      });
+
+      prevButton.addEventListener("click", () => {
+        showSlide(currentSlide - 1);
+        startCarousel();
+      });
+
+      nextButton.addEventListener("click", () => {
+        showSlide(currentSlide + 1);
+        startCarousel();
+      });
+
+      renderCarousel();
+      startCarousel();
+
+      window.addEventListener("resize", renderCarousel);
+
+      const categoryDropdown = document.querySelector(".nav-category-dropdown");
+      const categoryToggle = document.querySelector("[data-category-toggle]");
+      const categoryOptions = document.querySelectorAll(".category-option");
+
+      categoryToggle.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isOpen = categoryDropdown.classList.toggle("open");
+        categoryToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      categoryOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          const filter = option.dataset.filter;
+
+          applyCategoryFilter(filter);
+          closeCategoryMenu();
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!categoryDropdown.contains(event.target)) {
+          closeCategoryMenu();
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeCategoryMenu();
+        }
+      });
+
+      updateSectionVisibility();
+
+      const playButtons = document.querySelectorAll(".cover-button");
+      const videoModal = document.querySelector(".video-modal");
+      const modalPanel = document.querySelector(".modal-panel");
+      const videoPlayer = document.querySelector(".video-player");
+      const modalTitle = document.querySelector(".modal-title");
+      const modalDesc = document.querySelector(".modal-desc");
+      const closeButton = document.querySelector(".modal-close");
+
+      function openVideo(button) {
+        const video = button.dataset.video;
+        const poster = button.dataset.poster;
+        const title = button.dataset.title;
+        const desc = button.dataset.desc;
+        const orientation = button.dataset.orientation;
+
+        videoPlayer.pause();
+        videoPlayer.src = video;
+        videoPlayer.poster = poster;
+        videoPlayer.load();
+
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+
+        modalPanel.classList.toggle("vertical-mode", orientation === "vertical");
+        modalPanel.classList.toggle("horizontal-mode", orientation !== "vertical");
+
+        videoModal.classList.add("open");
+        videoModal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+
+        stopCarousel();
+
+        videoPlayer.play().catch(() => {
+          // 浏览器可能会阻止自动播放，用户点击播放器播放即可。
+        });
+      }
+
+      function closeVideo() {
+        videoModal.classList.remove("open");
+        videoModal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+
+        videoPlayer.pause();
+        videoPlayer.removeAttribute("src");
+        videoPlayer.removeAttribute("poster");
+        videoPlayer.load();
+
+        modalPanel.classList.remove("vertical-mode");
+        modalPanel.classList.remove("horizontal-mode");
+
+        startCarousel();
+      }
+
+      playButtons.forEach((button) => {
+        button.addEventListener("click", () => openVideo(button));
+      });
+
+      closeButton.addEventListener("click", closeVideo);
+
+      videoModal.addEventListener("click", (event) => {
+        if (event.target === videoModal) {
+          closeVideo();
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && videoModal.classList.contains("open")) {
+          closeVideo();
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Microsoft YaHei",
+      sans-serif;
+    background: #05060a;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  .video-page {
+    position: relative;
+    z-index: 2;
+    width: min(1480px, calc(100% - 72px));
+    margin: 0 auto;
+    padding: 14px 0 100px;
+  }
+
+  .site-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(251, 146, 60, 0.3), transparent 30%),
+      radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.32), transparent 32%),
+      radial-gradient(circle at 52% 88%, rgba(124, 58, 237, 0.22), transparent 38%),
+      linear-gradient(180deg, #090711 0%, #05060a 100%);
+  }
+
+  .site-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.13;
+    mask-image: radial-gradient(circle at 50% 22%, black 0%, transparent 70%);
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 14px;
+    z-index: 60;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-height: 52px;
+    margin-bottom: 16px;
+  }
+
+  .back-link {
+    flex: 0 0 auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+
+    background: rgba(251, 146, 60, 0.13);
+    border: 1px solid rgba(251, 146, 60, 0.32);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .back-link:hover {
+    transform: translateX(-4px);
+    background: rgba(251, 146, 60, 0.2);
+    border-color: rgba(251, 146, 60, 0.5);
+  }
+
+  .page-links {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 18px;
+    border-radius: 999px;
+
+    color: #d9d9e6;
+    font-size: 14px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .page-links a:hover,
+  .page-links a.active {
+    color: #ffffff;
+    background: rgba(251, 146, 60, 0.14);
+    border-color: rgba(251, 146, 60, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .nav-category-dropdown {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .nav-category-toggle {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .nav-category-toggle:hover,
+  .nav-category-dropdown.open .nav-category-toggle {
+    background: rgba(251, 146, 60, 0.14);
+    border-color: rgba(251, 146, 60, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .nav-category-toggle em {
+    color: #fed7aa;
+    font-style: normal;
+    transform: translateY(-1px);
+  }
+
+  .nav-category-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    z-index: 90;
+
+    width: 220px;
+    display: none;
+    padding: 10px;
+    border-radius: 22px;
+
+    background: rgba(16, 16, 24, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .nav-category-dropdown.open .nav-category-menu {
+    display: grid;
+    gap: 8px;
+  }
+
+  .category-option {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+
+    color: #d9d9e6;
+    text-align: left;
+    background: transparent;
+    cursor: pointer;
+
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .category-option:hover,
+  .category-option.active {
+    color: #ffffff;
+    background: rgba(251, 146, 60, 0.14);
+    border-color: rgba(251, 146, 60, 0.34);
+  }
+
+  .featured-section {
+    width: 100%;
+    margin: 0 auto 54px;
+  }
+
+  .cover-carousel {
+    position: relative;
+
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+
+    padding: 0 108px 0;
+    overflow: hidden;
+  }
+
+  .carousel-stage {
+   position: relative;
+   width: 100%;
+   height: clamp(270px, 25vw, 390px);
+   margin-bottom: 34px;
+   overflow: visible;
+  }
+
+  .carousel-slide {
+    position: absolute;
+    left: 50%;
+    top: 0;
+
+    width: min(660px, 40vw);
+    aspect-ratio: 16 / 9;
+
+    transform-origin: center center;
+    transition:
+      transform 0.55s ease,
+      opacity 0.55s ease,
+      filter 0.55s ease;
+  }
+
+  .carousel-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    overflow: hidden;
+
+    background: rgba(14, 15, 22, 0.78);
+    cursor: pointer;
+    box-shadow: 0 26px 86px rgba(0, 0, 0, 0.4);
+  }
+
+  .carousel-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(3, 4, 8, 0.72), transparent 62%),
+      linear-gradient(0deg, rgba(3, 4, 8, 0.5), transparent 58%);
+  }
+
+  .carousel-info {
+    position: absolute;
+    left: 24px;
+    bottom: 22px;
+    width: calc(100% - 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    color: #ffffff;
+  }
+
+  .carousel-info span {
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 10px;
+    margin-bottom: 10px;
+    border-radius: 999px;
+    color: #fed7aa;
+    background: rgba(251, 146, 60, 0.14);
+    border: 1px solid rgba(251, 146, 60, 0.28);
+    font-size: 12px;
+  }
+
+  .carousel-info strong {
+    font-size: clamp(20px, 2.2vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+  }
+
+  .carousel-info em {
+    margin-top: 8px;
+    color: #e8e8ef;
+    font-style: normal;
+    font-size: 13px;
+  }
+
+  .carousel-slide[data-state="near"] .carousel-info,
+  .carousel-slide[data-state="far"] .carousel-info {
+    opacity: 0;
+  }
+
+  .carousel-slide[data-state="active"] .carousel-card {
+    border: 1px solid rgba(251, 146, 60, 0.38);
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: calc(50% - 45px);
+    z-index: 70;
+
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(20, 20, 28, 0.72);
+    color: #ffffff;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .carousel-arrow span {
+    display: block;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1;
+    transform: translateY(-2px);
+  }
+
+  .carousel-arrow:hover {
+    background: rgba(251, 146, 60, 0.2);
+    border-color: rgba(251, 146, 60, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .carousel-arrow.left {
+    left: 36px;
+  }
+
+  .carousel-arrow.right {
+    right: 36px;
+  }
+
+   .carousel-dots {
+    position: relative;
+    z-index: 90;
+
+    left: auto;
+    bottom: auto;
+    transform: none;
+
+    width: max-content;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(5, 6, 10, 0.28);
+    backdrop-filter: blur(10px);
+   }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.32);
+    cursor: pointer;
+
+    transition:
+      width 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .dot.active {
+    width: 28px;
+    background: #fed7aa;
+  }
+
+  .video-section {
+    margin-top: 48px;
+  }
+
+  .video-section.section-hidden {
+    display: none;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .tag {
+    margin: 0 0 10px;
+    color: #fed7aa;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(34px, 4.2vw, 62px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+
+  .section-desc {
+    max-width: 520px;
+    margin: 0;
+    color: #cfd0dc;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .video-card {
+    scroll-margin-top: 120px;
+    border-radius: 30px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.025)),
+      rgba(14, 15, 22, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .video-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(251, 146, 60, 0.44);
+    box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42);
+  }
+
+  .video-card.focus-card {
+    border-color: rgba(251, 146, 60, 0.85);
+    box-shadow:
+      0 0 0 2px rgba(251, 146, 60, 0.28),
+      0 34px 110px rgba(251, 146, 60, 0.18);
+  }
+
+  .video-card.hidden {
+    display: none;
+  }
+
+  .cover-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .cover-button img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+  }
+
+  .video-card:hover .cover-button img {
+    transform: scale(1.035);
+    filter: brightness(1.06) saturate(1.06);
+  }
+
+  .play-mark {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    background: rgba(20, 20, 28, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.32);
+  }
+
+  .card-content {
+    padding: 24px 24px 28px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-meta span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(251, 146, 60, 0.1);
+    border: 1px solid rgba(251, 146, 60, 0.18);
+    color: #fed7aa;
+    font-size: 12px;
+  }
+
+  .card-content h3 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+  }
+
+  .card-content p {
+    margin: 0;
+    color: #cfd0dc;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 34px;
+    background: rgba(3, 4, 8, 0.86);
+    backdrop-filter: blur(18px);
+  }
+
+  .video-modal.open {
+    display: flex;
+  }
+
+  .modal-panel {
+    width: min(1280px, 100%);
+    max-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: rgba(14, 15, 22, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 40px 130px rgba(0, 0, 0, 0.62);
+  }
+
+  .modal-panel.vertical-mode {
+    width: min(800px, 100%);
+    grid-template-columns: minmax(0, 430px) 300px;
+  }
+
+  .player-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+  }
+
+  .video-player {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 80px);
+    aspect-ratio: 16 / 9;
+    background: #000000;
+  }
+
+  .modal-panel.vertical-mode .video-player {
+    width: auto;
+    max-width: 100%;
+    height: min(78vh, 720px);
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+  }
+
+  .modal-info {
+    padding: 30px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .modal-title {
+    margin: 0 0 18px;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+  }
+
+  .modal-desc {
+    margin: 0;
+    color: #cfd0dc;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .modal-close {
+    position: fixed;
+    right: 26px;
+    top: 22px;
+    z-index: 110;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(20, 20, 28, 0.78);
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+  }
+
+  .modal-close:hover {
+    background: rgba(251, 146, 60, 0.2);
+  }
+
+  @media (max-width: 900px) {
+    .video-page {
+      width: min(100% - 32px, 720px);
+      padding-top: 16px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 10px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .page-links {
+      justify-content: flex-start;
+    }
+
+    .page-links a,
+    .back-link,
+    .nav-category-toggle {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .nav-category-dropdown,
+    .nav-category-toggle,
+    .nav-category-menu {
+      width: 100%;
+    }
+
+    .nav-category-menu {
+      left: 0;
+      right: auto;
+    }
+
+    .cover-carousel {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 0 48px 0;
+    }
+
+    .carousel-stage {
+     height: clamp(220px, 54vw, 330px);
+     margin-bottom: 32px;
+     overflow: visible;
+    }
+
+    .carousel-slide {
+      width: min(520px, 76vw);
+    }
+
+    .carousel-arrow {
+      top: calc(50% - 34px);
+      width: 42px;
+      height: 42px;
+    }
+
+    .carousel-arrow span {
+      font-size: 28px;
+      transform: translateY(-2px);
+    }
+
+    .carousel-arrow.left {
+      left: 12px;
+    }
+
+    .carousel-arrow.right {
+      right: 12px;
+    }
+
+    .section-head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .section-desc {
+      max-width: none;
+    }
+
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .video-modal {
+      padding: 18px;
+    }
+
+    .modal-panel,
+    .modal-panel.vertical-mode {
+      width: min(100%, 720px);
+      grid-template-columns: 1fr;
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+    }
+
+    .video-player {
+      max-height: 62vh;
+    }
+
+    .modal-panel.vertical-mode .video-player {
+      width: auto;
+      max-width: 100%;
+      height: min(68vh, 680px);
+    }
+
+    .modal-info {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+</style>

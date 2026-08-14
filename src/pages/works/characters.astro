@@ -1,0 +1,573 @@
+---
+const characterWorks = [
+  {
+    title: "狼人小狗｜女主白裙角色设定",
+    project: "狼人小狗",
+    type: "现代写实 / 女性角色 / 近脸与三视图",
+    category: "modern female",
+    image: "/images/characters/langrengxiaogou-character-01.jpg",
+    desc: "白色礼服女性角色设定，包含近脸形象、正面、侧面与背面三视图，适合用于现代狼人爱情短剧角色资产。",
+  },
+  {
+    title: "狼人小狗｜男主黑衣角色设定",
+    project: "狼人小狗",
+    type: "现代写实 / 男性角色 / 近脸与三视图",
+    category: "modern male",
+    image: "/images/characters/langrengxiaogou-character-02.jpg",
+    desc: "黑衣男性角色设定，强调冷峻气质、深色服装统一感与可复用的三视图角色资产。",
+  },
+  {
+    title: "退婚题材｜女主角色设定",
+    project: "退婚题材",
+    type: "现代写实 / 女性角色 / 近脸与三视图",
+    category: "modern female",
+    image: "/images/characters/tuhun-character-01.jpg",
+    desc: "女性角色设定，包含近脸形象、服装造型、正面、侧面与背面三视图，适合短剧角色资产展示。",
+  },
+  {
+    title: "退婚题材｜男主角色设定",
+    project: "退婚题材",
+    type: "现代写实 / 男性角色 / 近脸与三视图",
+    category: "modern male",
+    image: "/images/characters/tuhun-character-02.jpg",
+    desc: "男性角色设定，强调人物气质、服装层次与三视图统一，适合短剧男主或重要角色资产。",
+  },
+  {
+    title: "升级题材｜女主角色设定",
+    project: "升级题材",
+    type: "古风玄幻 / 女性角色 / 近脸与三视图",
+    category: "fantasy female",
+    image: "/images/characters/shengji-character-01.jpg",
+    desc: "女性角色设定，整体干净克制，适合古风玄幻题材中的女主、重要配角或角色资产展示。",
+  },
+  {
+    title: "升级题材｜男主角色设定",
+    project: "升级题材",
+    type: "古风玄幻 / 男性角色 / 近脸与三视图",
+    category: "fantasy male",
+    image: "/images/characters/shengji-character-02.jpg",
+    desc: "男性角色设定，气质成熟稳定，适合古风玄幻题材中的男主、强者角色或关键人物资产。",
+  },
+];
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>角色设计 - Alice AIGC</title>
+  </head>
+
+  <body>
+    <main class="work-page">
+      <div class="site-bg" aria-hidden="true"></div>
+
+      <header class="top-bar">
+        <a href="/#works" class="back-link">← 返回作品入口</a>
+
+        <nav class="filter-nav" aria-label="角色筛选">
+          <button class="filter-btn active" type="button" data-filter="all">全部</button>
+          <button class="filter-btn" type="button" data-filter="modern">现代写实</button>
+          <button class="filter-btn" type="button" data-filter="fantasy">古风玄幻</button>
+          <button class="filter-btn" type="button" data-filter="female">女性角色</button>
+          <button class="filter-btn" type="button" data-filter="male">男性角色</button>
+        </nav>
+      </header>
+
+      <section class="gallery-grid" aria-label="角色设计作品列表">
+        {
+          characterWorks.map((work) => (
+            <article class="work-card" data-category={work.category}>
+              <button
+                class="image-button"
+                type="button"
+                data-image={work.image}
+                data-title={work.title}
+                data-desc={work.desc}
+                aria-label={`查看大图：${work.title}`}
+              >
+                <img src={work.image} alt={work.title} loading="lazy" />
+              </button>
+
+              <div class="card-content">
+                <div class="card-meta">
+                  <span>{work.project}</span>
+                  <span>{work.type}</span>
+                </div>
+
+                <h2>{work.title}</h2>
+                <p>{work.desc}</p>
+              </div>
+            </article>
+          ))
+        }
+      </section>
+    </main>
+
+    <div class="lightbox" aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+
+      <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="作品大图预览">
+        <img class="lightbox-image" src="" alt="" />
+
+        <div class="lightbox-info">
+          <h2 class="lightbox-title"></h2>
+          <p class="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".work-card");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+
+          filterButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+
+          cards.forEach((card) => {
+            const category = card.dataset.category || "";
+           const tags = category.split(" ");
+
+           const shouldShow = filter === "all" || tags.includes(filter);
+
+            card.classList.toggle("hidden", !shouldShow);
+          });
+        });
+      });
+
+      const imageButtons = document.querySelectorAll(".image-button");
+      const lightbox = document.querySelector(".lightbox");
+      const lightboxImage = document.querySelector(".lightbox-image");
+      const lightboxTitle = document.querySelector(".lightbox-title");
+      const lightboxDesc = document.querySelector(".lightbox-desc");
+      const closeButton = document.querySelector(".lightbox-close");
+
+      function openLightbox(button) {
+        const image = button.dataset.image;
+        const title = button.dataset.title;
+        const desc = button.dataset.desc;
+
+        lightboxImage.src = image;
+        lightboxImage.alt = title;
+        lightboxTitle.textContent = title;
+        lightboxDesc.textContent = desc;
+
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+
+        setTimeout(() => {
+          lightboxImage.src = "";
+          lightboxImage.alt = "";
+        }, 200);
+      }
+
+      imageButtons.forEach((button) => {
+        button.addEventListener("click", () => openLightbox(button));
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Microsoft YaHei",
+      sans-serif;
+    background: #05060a;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  .work-page {
+    position: relative;
+    z-index: 2;
+    width: min(1480px, calc(100% - 72px));
+    margin: 0 auto;
+    padding: 24px 0 120px;
+  }
+
+  .site-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(236, 72, 153, 0.34), transparent 30%),
+      radial-gradient(circle at 92% 8%, rgba(124, 58, 237, 0.32), transparent 32%),
+      radial-gradient(circle at 48% 88%, rgba(30, 96, 205, 0.2), transparent 38%),
+      linear-gradient(180deg, #080912 0%, #05060a 100%);
+  }
+
+  .site-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    opacity: 0.13;
+    mask-image: radial-gradient(circle at 50% 22%, black 0%, transparent 70%);
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 18px;
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-height: 58px;
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    flex: 0 0 auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 999px;
+
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+
+    background: rgba(249, 198, 255, 0.13);
+    border: 1px solid rgba(249, 198, 255, 0.32);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .back-link:hover {
+    transform: translateX(-4px);
+    background: rgba(249, 198, 255, 0.2);
+    border-color: rgba(249, 198, 255, 0.5);
+  }
+
+  .filter-nav {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.045);
+    color: #d9d9e6;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    color: #ffffff;
+    background: rgba(249, 198, 255, 0.14);
+    border-color: rgba(249, 198, 255, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .work-card {
+    border-radius: 30px;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.025)),
+      rgba(14, 15, 22, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(18px);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 190, 255, 0.42);
+    box-shadow: 0 34px 100px rgba(0, 0, 0, 0.42);
+  }
+
+  .work-card.hidden {
+    display: none;
+  }
+
+  .image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+
+  .image-button img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: center;
+    transition:
+      transform 0.35s ease,
+      filter 0.35s ease;
+  }
+
+  .work-card:hover .image-button img {
+    transform: scale(1.035);
+    filter: brightness(1.06) saturate(1.06);
+  }
+
+  .card-content {
+    padding: 24px 24px 28px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-meta span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(249, 198, 255, 0.1);
+    border: 1px solid rgba(249, 198, 255, 0.18);
+    color: #ffd6ff;
+    font-size: 12px;
+  }
+
+  .card-content h2 {
+    margin: 0 0 14px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+  }
+
+  .card-content p {
+    margin: 0;
+    color: #cfd0dc;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 34px;
+    background: rgba(3, 4, 8, 0.82);
+    backdrop-filter: blur(18px);
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox-panel {
+    width: min(1400px, 100%);
+    max-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: rgba(14, 15, 22, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 40px 130px rgba(0, 0, 0, 0.62);
+  }
+
+  .lightbox-image {
+    width: 100%;
+    height: 100%;
+    max-height: calc(100vh - 80px);
+    object-fit: contain;
+    background: #111218;
+  }
+
+  .lightbox-info {
+    padding: 30px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lightbox-title {
+    margin: 0 0 18px;
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+  }
+
+  .lightbox-desc {
+    margin: 0;
+    color: #cfd0dc;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    right: 26px;
+    top: 22px;
+    z-index: 60;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(20, 20, 28, 0.78);
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+  }
+
+  .lightbox-close:hover {
+    background: rgba(249, 198, 255, 0.2);
+  }
+
+  @media (max-width: 900px) {
+    .work-page {
+      width: min(100% - 32px, 720px);
+      padding-top: 16px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 12px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .filter-nav {
+      justify-content: flex-start;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    .back-link {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .image-button img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .lightbox {
+      padding: 18px;
+    }
+
+    .lightbox-panel {
+      grid-template-columns: 1fr;
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+    }
+
+    .lightbox-image {
+      max-height: 62vh;
+    }
+
+    .lightbox-info {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+</style>
